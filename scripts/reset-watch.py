@@ -20,6 +20,7 @@ import pathlib
 import platform
 import subprocess
 import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 from email.utils import parsedate_to_datetime
 
 AUTH = pathlib.Path.home() / ".codex" / "auth.json"
@@ -110,7 +111,7 @@ def _recent_tweets(rss_text, now, within=72 * 3600, cap=5):
     if "<!DOCTYPE" in rss_text or "<!ENTITY" in rss_text:
         return []
     try:
-        root = ET.fromstring(rss_text)
+        root = DefusedET.fromstring(rss_text)
     except Exception:
         return []
     texts = []
