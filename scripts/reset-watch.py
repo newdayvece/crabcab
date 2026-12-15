@@ -19,7 +19,6 @@ import shutil
 import pathlib
 import platform
 import subprocess
-import xml.etree.ElementTree as ET
 import defusedxml.ElementTree as DefusedET
 from email.utils import parsedate_to_datetime
 
